@@ -1,0 +1,90 @@
+<mvc:View
+    controllerName="com.kashif.myfirstapp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Employee Management">
+
+        <content>
+
+            <VBox class="sapUiMediumMargin">
+
+                <Title
+                    text="Employee List"
+                    level="H2"
+                    class="sapUiSmallMarginBottom"
+                />
+
+                <Table
+                    id="employeeTable"
+                    items="{employeeModel>/employees}">
+
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Employees"/>
+                            <ToolbarSpacer/>
+                            <Text text="Total Employees"/>
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+
+                        <Column>
+                            <Text text="ID"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Name"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Role"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Department"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Salary"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Active"
+                            press=".onEmployeePress">
+
+                            <cells>
+
+                                <Text text="{employeeModel>id}"/>
+
+                                <ObjectIdentifier
+                                    title="{employeeModel>name}"/>
+
+                                <Text text="{employeeModel>role}"/>
+
+                                <Text text="{employeeModel>department}"/>
+
+                                <ObjectNumber
+                                    number="{employeeModel>salary}"
+                                    unit="INR"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
