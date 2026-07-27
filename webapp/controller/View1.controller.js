@@ -9,6 +9,7 @@ sap.ui.define([
 
         onInit: function () {
 
+            // Employee Table Model
             var oData = {
                 employees: [
                     {
@@ -38,19 +39,93 @@ sap.ui.define([
                         role: "Business Analyst",
                         department: "Management",
                         salary: 60000
+                    },
+                    {
+                        id: 5,
+                        name: "Priya",
+                        role: "Business Analyst",
+                        department: "Management",
+                        salary: 60000
+                    },
+                    {
+                        id: 6,
+                        name: "Priya",
+                        role: "Business Analyst",
+                        department: "Management",
+                        salary: 60600
+                    },
+                    {
+                        id: 7,
+                        name: "Priya",
+                        role: "Business Analyst",
+                        department: "Management",
+                        salary: 39000
                     }
                 ]
             };
 
             var oModel = new JSONModel(oData);
-
             this.getView().setModel(oModel, "employeeModel");
+
+
+            // Employee Record Model
+            var emprecord = {
+                empname: "kashifqureshi",
+                country: "india"
+            };
+
+            var json2 = new JSONModel();
+            json2.setData(emprecord);
+
+            this.getView().setModel(json2, "emp");
+
+
+            // Property Binding
+            this.byId("id1").bindProperty(
+                "text",
+                "emp>/empname"
+            );
+
+            this.byId("id2").bindProperty(
+                "value",
+                "emp>/country"
+            );
+
+
+            // Element Binding
+            this.byId("SimpleFormChange354")
+                .bindElement("emp>/");
         },
 
+
+        // Salary > 50000 => Error
+        salaryState: function (salary) {
+
+            if (salary > 50000) {
+                return "Error";
+            }
+
+            return "Success";
+        },
+
+
+        // Salary > 50000 => Error Icon
+        salaryIcon: function (salary) {
+
+            if (salary > 50000) {
+                return "sap-icon://error";
+            }
+
+            return "sap-icon://accept";
+        },
+
+
         onEmployeePress: function (oEvent) {
+
             var oItem = oEvent.getSource();
 
-            var oContext = oItem.getBindingContext("employeeModel");
+            var oContext =
+                oItem.getBindingContext("employeeModel");
 
             var oEmployee = oContext.getObject();
 
