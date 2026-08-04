@@ -121,6 +121,7 @@ sap.ui.define([
 
 
         onEmployeePress: function (oEvent) {
+            
 
             var oItem = oEvent.getSource();
 
@@ -132,7 +133,16 @@ sap.ui.define([
             MessageToast.show(
                 "Selected Employee: " + oEmployee.name
             );
-        }
 
+     
+
+        },
+        _gotoView2: function(){
+            this.oRouter=this.getOwnerComponent().getRouter().navTo('RouteView2')
+        }
+        
+
+
+      
     });
 });

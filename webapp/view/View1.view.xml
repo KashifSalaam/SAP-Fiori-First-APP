@@ -8,6 +8,7 @@
     <Page title="Employee Management">
 
         <content>
+        <Button text='go to view2' press="_gotoView2"></Button>
 
             <!-- Property Binding -->
             <Text id="id1" />
